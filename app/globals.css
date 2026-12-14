@@ -1,0 +1,506 @@
+@import "tailwindcss";
+
+/* ─── SENTINEL-X "Sunrise" design tokens ──────────────────────────────────
+   Warm cream canvas, ink text, orange/amber accents (Sora + Figtree).
+   Deliberately no blue / green hues.                                     */
+@theme inline {
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-jetbrains);
+  --font-display: var(--font-sora);
+  --font-hand: var(--font-caveat);
+}
+
+@theme {
+  /* Sunrise palette (from the Tempo/Orbit inspo). Scales are inverted: low
+     numbers are dark, high numbers light, so text-*-300 reads on cream. */
+  --color-ink-50: #1b1712;
+  --color-ink-100: #2a241d;
+  --color-ink-200: #3d362d;
+  --color-ink-300: #554c41;
+  --color-ink-400: #6f665a;
+  --color-ink-500: #8f8578;
+  --color-ink-600: #b9a998;
+  --color-ink-700: #d8cbbb;
+  --color-ink-800: #e9ddd0;
+  --color-ink-900: #fffcf7;
+  --color-ink-950: #fbf6ef;
+
+  --color-blush-50: #431409;
+  --color-blush-100: #7d2c17;
+  --color-blush-200: #9b3217;
+  --color-blush-300: #c43d18;
+  --color-blush-400: #ec4f22;
+  --color-blush-500: #ff6a3d;
+  --color-blush-600: #ff8459;
+  --color-blush-700: #ffa685;
+  --color-blush-800: #ffcab5;
+  --color-blush-900: #ffe6db;
+  --color-blush-950: #fff4ef;
+
+  --color-peach-50: #451f05;
+  --color-peach-100: #783e12;
+  --color-peach-200: #924b11;
+  --color-peach-300: #b4600c;
+  --color-peach-400: #d97f0b;
+  --color-peach-500: #f59e1b;
+  --color-peach-600: #ffb547;
+  --color-peach-700: #ffc966;
+  --color-peach-800: #ffdd99;
+  --color-peach-900: #ffefcc;
+  --color-peach-950: #fff8eb;
+
+  --color-butter-50: #422006;
+  --color-butter-100: #713f12;
+  --color-butter-200: #854d0e;
+  --color-butter-300: #a16207;
+  --color-butter-400: #ca8a04;
+  --color-butter-500: #eab308;
+  --color-butter-600: #facc15;
+  --color-butter-700: #fde047;
+  --color-butter-800: #feee8a;
+  --color-butter-900: #fef7c3;
+  --color-butter-950: #fefce8;
+
+  --color-coral-50: #480c08;
+  --color-coral-100: #84221b;
+  --color-coral-200: #9f2118;
+  --color-coral-300: #c12318;
+  --color-coral-400: #e52e20;
+  --color-coral-500: #f8483a;
+  --color-coral-600: #ff6b5e;
+  --color-coral-700: #ff998f;
+  --color-coral-800: #ffc3bd;
+  --color-coral-900: #ffdfdc;
+  --color-coral-950: #fff1f0;
+
+  --color-lilac-50: #2e1660;
+  --color-lilac-100: #492786;
+  --color-lilac-200: #582da6;
+  --color-lilac-300: #6a35cc;
+  --color-lilac-400: #7c45e8;
+  --color-lilac-500: #8b5cf6;
+  --color-lilac-600: #ad87ea;
+  --color-lilac-700: #c9b1f2;
+  --color-lilac-800: #e0d2f8;
+  --color-lilac-900: #efe7fb;
+  --color-lilac-950: #f7f3fc;
+
+  --color-mauve-50: #500724;
+  --color-mauve-100: #831843;
+  --color-mauve-200: #9d174d;
+  --color-mauve-300: #be185d;
+  --color-mauve-400: #db2777;
+  --color-mauve-500: #ec4899;
+  --color-mauve-600: #f472b6;
+  --color-mauve-700: #f9a8d4;
+  --color-mauve-800: #fbcfe8;
+  --color-mauve-900: #fce7f3;
+  --color-mauve-950: #fdf2f8;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fbf6ef;
+  --bg-2: #f3ebdf;
+  --fg: #1b1712;
+  --muted: #6f665a;
+  --accent: #ff6a3d;
+  --accent-2: #ffb547;
+  --frame: #e9ddd0;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(900px 620px at 92% 8%, rgba(255, 181, 71, 0.22), transparent 62%),
+    radial-gradient(820px 560px at 70% 40%, rgba(255, 106, 61, 0.1), transparent 65%),
+    radial-gradient(700px 500px at -8% 100%, rgba(255, 106, 61, 0.08), transparent 60%),
+    var(--bg);
+  color: var(--fg);
+  font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-sora), ui-sans-serif, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+::selection {
+  background: rgba(255, 106, 61, 0.25);
+  color: var(--fg);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d8cbbb transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d8cbbb;
+  border-radius: 8px;
+}
+
+/* ─── Glass + HUD effects ─────────────────────────────────────────────── */
+
+.glass {
+  background: rgba(255, 252, 247, 0.72);
+  border: 1px solid rgba(27, 23, 18, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 18px 40px -22px rgba(120, 70, 30, 0.35);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* Corner brackets on cards (the hacker/HUD touch) */
+.hud {
+  position: relative;
+}
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(255, 106, 61, 0.55);
+  transition: all 0.35s ease;
+}
+.hud::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  border-top-left-radius: 24px;
+}
+.hud::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  border-bottom-right-radius: 24px;
+}
+.hud:hover::before,
+.hud:hover::after {
+  width: 30px;
+  height: 30px;
+  border-color: rgba(255, 106, 61, 0.9);
+}
+
+.spotlight {
+  background-image: radial-gradient(420px circle at var(--mx, -500px) var(--my, -500px), rgba(255, 106, 61, 0.07), transparent 45%);
+}
+
+/* Very soft scanlines on cream */
+.crt {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: repeating-linear-gradient(to bottom, rgba(27, 23, 18, 0.018) 0px, rgba(27, 23, 18, 0.018) 1px, transparent 1px, transparent 4px);
+}
+.crt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 160px;
+  top: -160px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 106, 61, 0.05), transparent);
+  animation: crt-roll 8s linear infinite;
+}
+@keyframes crt-roll {
+  to {
+    transform: translateY(calc(100vh + 160px));
+  }
+}
+
+/* Glitch text (orange / amber channel split) */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.glitch::before {
+  color: #ff6a3d;
+  clip-path: inset(0 0 100% 0);
+  animation: glitch-a 3.4s infinite steps(1);
+}
+.glitch::after {
+  color: #ffb547;
+  clip-path: inset(100% 0 0 0);
+  animation: glitch-b 2.9s infinite steps(1);
+}
+@keyframes glitch-a {
+  0%, 86%, 100% { transform: translate(0); clip-path: inset(0 0 100% 0); }
+  88% { transform: translate(-3px, -1px); clip-path: inset(10% 0 55% 0); }
+  91% { transform: translate(2px, 1px); clip-path: inset(40% 0 30% 0); }
+  94% { transform: translate(-2px, 0); clip-path: inset(70% 0 5% 0); }
+}
+@keyframes glitch-b {
+  0%, 80%, 100% { transform: translate(0); clip-path: inset(100% 0 0 0); }
+  83% { transform: translate(3px, 1px); clip-path: inset(60% 0 12% 0); }
+  86% { transform: translate(-2px, -1px); clip-path: inset(20% 0 62% 0); }
+  89% { transform: translate(1px, 0); clip-path: inset(5% 0 80% 0); }
+}
+
+.caret::after {
+  content: "▌";
+  margin-left: 2px;
+  color: #ff6a3d;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.text-candy {
+  background: linear-gradient(92deg, #ff6a3d 0%, #ff8a3d 50%, #ffb547 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hand-drawn wavy underline (like the inspo's "actually") */
+.squiggle {
+  position: relative;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.squiggle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.32em;
+  height: 0.42em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 20 2, 40 12, 60 6 S 100 2, 118 7' fill='none' stroke='%23ffb547' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+}
+
+.candy-border {
+  position: relative;
+  isolation: isolate;
+}
+.candy-border::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--angle, 0deg), #ff6a3d, #ffb547, #ff6a3d55, #ff6a3d);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-angle 4s linear infinite;
+  z-index: -1;
+}
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@keyframes row-in {
+  from {
+    transform: translateX(-6px);
+    background-color: rgba(255, 106, 61, 0.08);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.row-in {
+  animation: row-in 0.35s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+.toast-in {
+  animation: toast-in 0.3s ease-out;
+}
+
+@keyframes glow-red {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 46, 32, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(229, 46, 32, 0.12), 0 18px 40px -18px rgba(229, 46, 32, 0.45);
+  }
+}
+.glow-red {
+  animation: glow-red 2.2s ease-in-out infinite;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(27, 23, 18, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 23, 18, 0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.react-flow__attribution {
+  background: transparent !important;
+}
+.react-flow__controls {
+  box-shadow: 0 8px 20px -10px rgba(120, 70, 30, 0.35) !important;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: #fffcf7 !important;
+  border-color: #e9ddd0 !important;
+  color: #554c41 !important;
+  fill: #554c41 !important;
+}
+.react-flow__controls-button:hover {
+  background: #f3ebdf !important;
+}
+.react-flow__edge-textbg {
+  fill: #fffcf7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt::after,
+  .glitch::before,
+  .glitch::after,
+  .candy-border::before {
+    animation: none;
+  }
+}
+
+/* ─── CSS-3D laptop (flat planes in preserve-3d) ───────────────────────── */
+.laptop-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.laptop-lid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+}
+.laptop-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px 24px 8px 8px;
+  backface-visibility: hidden;
+}
+.laptop-bezel {
+  background: #1b1712;
+  padding: 22px 22px 28px;
+  box-shadow:
+    inset 0 0 0 2px #3d362d,
+    0 0 0 1.5px #b9a998;
+}
+.laptop-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.laptop-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.08) 100%);
+}
+.laptop-lid-back {
+  display: grid;
+  place-items: center;
+  transform: rotateY(180deg) translateZ(1px);
+  background: linear-gradient(140deg, #f6f0e8 0%, #ddd2c4 55%, #c9bba9 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+.laptop-deck {
+  position: absolute;
+  left: 0;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  transform-style: preserve-3d;
+}
+.laptop-deck-top {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px 8px 28px 28px;
+  background: linear-gradient(180deg, #ede6dc 0%, #ddd2c4 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.55),
+    inset 0 -12px 24px rgba(120, 70, 30, 0.08);
+}
+.laptop-keys {
+  margin: 20px 64px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.laptop-key {
+  display: block;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(#332c24, #1b1712);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.laptop-trackpad {
+  margin: 26px auto 0;
+  width: 300px;
+  height: 140px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #e6ddd1, #d8cbbb);
+  box-shadow:
+    inset 0 1px 2px rgba(120, 70, 30, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.laptop-deck-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(180deg, #cfc4b6, #a99b8a);
+}
