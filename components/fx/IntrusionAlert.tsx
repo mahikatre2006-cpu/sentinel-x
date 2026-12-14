@@ -44,9 +44,9 @@ export function IntrusionAlert() {
   return (
     <div ref={root} className="pointer-events-none fixed inset-0 z-[90] grid place-items-center bg-coral-950/35 backdrop-blur-[2px]">
       <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(229,46,32,0.06)_0px,rgba(229,46,32,0.06)_2px,transparent_2px,transparent_5px)]" />
-      <div className="ia-panel relative rounded-[28px] border border-coral-500/40 bg-ink-900/95 px-10 py-7 text-center shadow-[0_30px_80px_-20px_rgba(229,46,32,0.55)]">
+      <div className="ia-panel relative rounded-[28px] border border-coral-500/40 bg-ink-900/95 mx-4 px-5 py-6 text-center sm:px-10 sm:py-7 shadow-[0_30px_80px_-20px_rgba(229,46,32,0.55)]">
         <Skull className="mx-auto h-10 w-10 text-coral-300" />
-        <p className="glitch mt-3 font-mono text-3xl font-bold tracking-[0.25em] text-coral-200" data-text="INTRUSION DETECTED">
+        <p className="glitch mt-3 font-mono text-xl font-bold tracking-[0.12em] text-coral-200 sm:text-3xl sm:tracking-[0.25em]" data-text="INTRUSION DETECTED">
           INTRUSION DETECTED
         </p>
         <p className="mt-2 font-mono text-sm text-peach-200">

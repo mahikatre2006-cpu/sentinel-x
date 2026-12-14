@@ -31,14 +31,18 @@ export function Text3D({
       const el = inner.current;
       if (!el) return;
       gsap.set(el, { rotateX: 14, rotateY: -18 });
-      const rx = gsap.quickTo(el, "rotateX", { duration: 0.9, ease: "power3.out" });
-      const ry = gsap.quickTo(el, "rotateY", { duration: 0.9, ease: "power3.out" });
       const onMove = (e: PointerEvent) => {
+        if (e.pointerType === "touch") return;
         const r = wrap.current!.getBoundingClientRect();
         const nx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
         const ny = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
-        ry(gsap.utils.clamp(-tilt * 1.6, tilt * 1.6, nx * tilt * 2.2));
-        rx(gsap.utils.clamp(-tilt, tilt, -ny * tilt * 1.6 + 6));
+        gsap.to(el, {
+          rotateY: gsap.utils.clamp(-tilt * 1.6, tilt * 1.6, nx * tilt * 2.2),
+          rotateX: gsap.utils.clamp(-tilt, tilt, -ny * tilt * 1.6 + 6),
+          duration: 0.9,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
       };
       window.addEventListener("pointermove", onMove);
       return () => window.removeEventListener("pointermove", onMove);

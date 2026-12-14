@@ -45,12 +45,12 @@ export function Topbar() {
   }, []);
 
   return (
-    <header className="glass sticky top-3 z-30 mx-4 mt-3 flex items-center gap-3 rounded-full py-2 pl-6 pr-2">
+    <header className="glass sticky top-2 z-30 mx-2 mt-2 flex items-center gap-2 rounded-full py-1.5 pl-4 pr-1.5 sm:top-3 sm:mx-4 sm:mt-3 sm:gap-3 sm:py-2 sm:pl-6 sm:pr-2">
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-[22px] font-semibold leading-tight text-ink-50">
+        <h1 className="truncate text-[16px] font-semibold leading-tight text-ink-50 sm:text-[22px]">
           <Scramble text={meta.lead} /> <span className="squiggle">{meta.accent}</span>
         </h1>
-        <p className="truncate text-[12.5px] text-ink-400">
+        <p className="hidden truncate text-[12.5px] text-ink-400 sm:block">
           <span className="font-mono text-blush-500">$</span> {meta.sub}
         </p>
       </div>
@@ -84,16 +84,17 @@ export function Topbar() {
         <button
           onClick={() => setOpen((o) => !o)}
           disabled={!s.ready}
-          className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-ink-50 py-3 pl-4 pr-5 text-[15px] font-semibold text-ink-950 shadow-[0_14px_30px_-14px_rgba(27,23,18,0.8)] transition hover:-translate-y-0.5 hover:bg-ink-100 active:scale-95 disabled:opacity-50"
+          className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-ink-50 py-2.5 pl-3 pr-3.5 text-[13px] font-semibold text-ink-950 sm:py-3 sm:pl-4 sm:pr-5 sm:text-[15px] shadow-[0_14px_30px_-14px_rgba(27,23,18,0.8)] transition hover:-translate-y-0.5 hover:bg-ink-100 active:scale-95 disabled:opacity-50"
         >
           <span className="grid h-6 w-6 place-items-center rounded-full bg-blush-500">
             <Siren className="h-3.5 w-3.5 text-white" />
           </span>
-          Simulate Multi-Stage Attack
+          <span className="hidden sm:inline">Simulate Multi-Stage Attack</span>
+          <span className="sm:hidden">Simulate</span>
           <ChevronDown className={cn("h-4 w-4 transition", open && "rotate-180")} />
         </button>
         {open && (
-          <div ref={menuRef} className="glass absolute right-0 mt-3 w-[27rem] origin-top-right overflow-hidden rounded-3xl bg-ink-900!">
+          <div ref={menuRef} className="glass absolute right-0 mt-3 w-[min(27rem,calc(100vw-1.5rem))] origin-top-right overflow-hidden rounded-3xl bg-ink-900!">
             <p className="border-b border-ink-800 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-blush-500">
               Red-team scenarios · streamed over ~5 s with background noise
             </p>

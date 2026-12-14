@@ -22,7 +22,7 @@ export function Sidebar() {
   const maxCount = Math.max(1, ...Object.values(s.sourceCounts));
 
   return (
-    <aside className="glass sticky top-3 m-3 mr-0 flex h-[calc(100vh-1.5rem)] w-64 shrink-0 flex-col rounded-[28px]">
+    <aside className="glass sticky top-3 m-3 mr-0 hidden h-[calc(100vh-1.5rem)] w-64 shrink-0 flex-col rounded-[28px] lg:flex">
       <Link href="/" title="Back to landing page" className="flex items-center gap-3 px-5 pb-4 pt-5">
         <div className="candy-border relative grid h-11 w-11 place-items-center rounded-2xl bg-blush-500 shadow-[0_10px_22px_-10px_#ff6a3d]">
           <ShieldHalf className="h-5 w-5 text-white" />
@@ -110,5 +110,37 @@ export function Sidebar() {
         </div>
       </div>
     </aside>
+  );
+}
+
+/** Phone/tablet navigation: floating glass tab bar docked to the bottom edge. */
+export function MobileNav() {
+  const path = usePathname();
+  const active = useSoc().incidents.filter((i) => i.status === "Active").length;
+  return (
+    <nav className="glass fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-full p-1.5 lg:hidden" aria-label="Console navigation">
+      <Link href="/" aria-label="Landing page" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-blush-500 text-white shadow-[0_8px_16px_-8px_#ff6a3d]">
+        <ShieldHalf className="h-5 w-5" />
+      </Link>
+      {NAV.map((n) => {
+        const on = path.startsWith(n.href);
+        return (
+          <Link
+            key={n.href}
+            href={n.href}
+            className={cn(
+              "relative flex flex-1 flex-col items-center gap-0.5 rounded-full px-2 py-1.5 text-[10.5px] font-semibold transition",
+              on ? "bg-ink-50 text-ink-950" : "text-ink-400",
+            )}
+          >
+            <n.icon className="h-4 w-4" />
+            {n.label.split(" ")[0]}
+            {n.href === "/investigation" && active > 0 && (
+              <span className="absolute right-3 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-coral-600 px-1 font-mono text-[9px] font-bold text-white">{active}</span>
+            )}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }

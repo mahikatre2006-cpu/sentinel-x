@@ -9,7 +9,7 @@ export function Toasts() {
   const { toasts } = useSoc();
   const router = useRouter();
   return (
-    <div className="pointer-events-none fixed bottom-5 right-5 z-40 flex w-96 flex-col gap-2">
+    <div className="pointer-events-none fixed bottom-24 right-3 z-50 flex w-[calc(100vw-1.5rem)] max-w-96 flex-col gap-2 lg:bottom-5 lg:right-5">
       {toasts.slice(-4).map((t) => {
         const Icon = t.tone === "danger" ? Siren : t.tone === "success" ? CircleCheck : Info;
         return (

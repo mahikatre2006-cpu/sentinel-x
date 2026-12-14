@@ -46,7 +46,7 @@ export function LogStream() {
           </div>
         }
       />
-      <div className="flex gap-1 border-b border-ink-800/80 px-3 py-2">
+      <div className="flex gap-1 overflow-x-auto border-b border-ink-800/80 px-3 py-2 [&>button]:shrink-0">
         {SOURCES.map((x) => {
           const Icon = x === "All" ? null : SOURCE_ICON[x];
           return (
@@ -64,6 +64,8 @@ export function LogStream() {
           );
         })}
       </div>
+      <div className="overflow-x-auto">
+      <div className="min-w-[820px]">
       <div className="grid grid-cols-[92px_88px_110px_118px_minmax(0,1fr)_96px_70px_88px] gap-2 border-b border-ink-800/80 bg-ink-950/40 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-500">
         <span>Time</span>
         <span>Source</span>
@@ -74,7 +76,7 @@ export function LogStream() {
         <span>Status</span>
         <span>Score</span>
       </div>
-      <div className="h-[520px] overflow-y-auto font-mono text-[11.5px]">
+      <div className="h-[420px] overflow-y-auto font-mono text-[11.5px] sm:h-[520px]">
         {rows.map((e) => {
           const anom = e.anomaly_score >= 0.5 && e.mitre_tactic;
           const Icon = SOURCE_ICON[e.source];
@@ -114,8 +116,10 @@ export function LogStream() {
         })}
         {rows.length === 0 && <p className="p-6 text-center font-sans text-sm text-ink-500">{s.ready ? "No events match the filter yet…" : "Connecting to telemetry pipeline…"}</p>}
       </div>
+      </div>
+      </div>
       <div className="flex items-center justify-between border-t border-ink-800/80 px-3 py-1.5 text-[11px] text-ink-500">
-        <span>Click any row to inspect the raw normalized OCSF payload & detection signals</span>
+        <span>Tap a row to inspect the raw OCSF payload &amp; signals</span>
         <span className="font-mono">{paused ? "PAUSED" : `${s.logsPerSec} eps`}</span>
       </div>
       <JsonDrawer events={selected ? [selected] : null} onClose={() => setSelected(null)} />

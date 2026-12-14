@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Caveat, Figtree, JetBrains_Mono, Sora } from "next/font/google";
 import "./globals.css";
 
@@ -25,6 +25,12 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#fbf6ef",
+};
 
 export const metadata: Metadata = {
   title: "SENTINEL-X · Multi-Stage Attack Detection & Threat Correlation",
